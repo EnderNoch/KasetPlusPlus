@@ -47,6 +47,7 @@ final class SettingsManager {
         static let discordRichPresenceEnabled = "settings.discord.richPresence.enabled"
         static let hasCompletedInitialOnboarding = "settings.onboarding.completed"
         static let distractionFreeEnabled = "settings.distractionFree.enabled"
+        static let distractionFreeShowsComments = "settings.distractionFree.showsComments"
         static let youtubeAutoplayEnabled = "settings.youtube.autoplay.enabled"
         static let accentColorHex = "settings.accentColorHex"
         #if DEBUG
@@ -630,6 +631,14 @@ final class SettingsManager {
         }
     }
 
+    /// Keeps the comments visible in distraction-free mode, so only the
+    /// related-videos rail is hidden.
+    var distractionFreeShowsComments: Bool {
+        didSet {
+            UserDefaults.standard.set(self.distractionFreeShowsComments, forKey: Keys.distractionFreeShowsComments)
+        }
+    }
+
     /// YouTube-style autoplay: when a video finishes, automatically play the next
     /// suggested (up-next) video. Off by default; the fork otherwise stops at the
     /// end (YouTube's own autonav is always disabled).
@@ -739,6 +748,7 @@ final class SettingsManager {
         self.discordRichPresenceEnabled = UserDefaults.standard.object(forKey: Keys.discordRichPresenceEnabled) as? Bool ?? false
         self.hasCompletedInitialOnboarding = UserDefaults.standard.object(forKey: Keys.hasCompletedInitialOnboarding) as? Bool ?? false
         self.distractionFreeEnabled = UserDefaults.standard.object(forKey: Keys.distractionFreeEnabled) as? Bool ?? false
+        self.distractionFreeShowsComments = UserDefaults.standard.object(forKey: Keys.distractionFreeShowsComments) as? Bool ?? false
         self.youtubeAutoplayEnabled = UserDefaults.standard.object(forKey: Keys.youtubeAutoplayEnabled) as? Bool ?? false
         #if DEBUG
             self.useLegacyMacOS15UI = UserDefaults.standard.object(forKey: Keys.useLegacyMacOS15UI) as? Bool ?? false

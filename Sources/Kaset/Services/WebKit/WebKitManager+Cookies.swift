@@ -105,7 +105,7 @@ enum KeychainCookieStorage {
     /// Keychain account identifier.
     private static let account = "youtube-music-cookies"
 
-    #if DEBUG
+    #if DEBUG || KASET_FILE_COOKIES
         private static let debugCookieStorageEnvironmentKey = "KASET_DEBUG_COOKIE_STORAGE"
 
         fileprivate static var usesDebugFileStorage: Bool {
@@ -273,7 +273,7 @@ enum KeychainCookieStorage {
             return false
         }
 
-        #if DEBUG
+        #if DEBUG || KASET_FILE_COOKIES
             if self.usesDebugFileStorage {
                 return self.saveArchiveDataToDebugFile(data, cookieCount: cookieCount)
             }
@@ -313,7 +313,7 @@ enum KeychainCookieStorage {
         }
     }
 
-    #if DEBUG
+    #if DEBUG || KASET_FILE_COOKIES
         private static func saveArchiveDataToDebugFile(_ data: Data, cookieCount: Int) -> Bool {
             guard let fileURL = debugCookieFileURL else {
                 self.logger.error("Debug cookie file storage is unavailable")
@@ -344,7 +344,7 @@ enum KeychainCookieStorage {
 
     /// Returns `true` if a cookie backup exists in the active backing store.
     static func hasCookieItem() -> Bool {
-        #if DEBUG
+        #if DEBUG || KASET_FILE_COOKIES
             if self.usesDebugFileStorage {
                 guard let fileURL = self.debugCookieFileURL else { return false }
                 return FileManager.default.fileExists(atPath: fileURL.path)
@@ -370,7 +370,7 @@ enum KeychainCookieStorage {
     }
 
     static func loadArchiveResult() -> CookieArchiveLoadResult {
-        #if DEBUG
+        #if DEBUG || KASET_FILE_COOKIES
             if self.usesDebugFileStorage {
                 return self.loadArchiveResultFromDebugFile()
             }
@@ -407,7 +407,7 @@ enum KeychainCookieStorage {
         return .data(data)
     }
 
-    #if DEBUG
+    #if DEBUG || KASET_FILE_COOKIES
         private static func loadArchiveResultFromDebugFile() -> CookieArchiveLoadResult {
             guard let fileURL = self.debugCookieFileURL else {
                 self.logger.error("Debug cookie file storage is unavailable")
@@ -483,7 +483,7 @@ enum KeychainCookieStorage {
     /// Returns true when no persisted archive remains in the active store.
     @discardableResult
     static func deleteCookies() -> Bool {
-        #if DEBUG
+        #if DEBUG || KASET_FILE_COOKIES
             if self.usesDebugFileStorage {
                 return self.deleteDebugCookieFile()
             }
@@ -512,14 +512,14 @@ enum KeychainCookieStorage {
             Self.logger.error("Failed to delete cookies from Keychain: \(status)")
         }
 
-        #if DEBUG
+        #if DEBUG || KASET_FILE_COOKIES
             return didDeleteKeychainItem && didDeleteDebugFile
         #else
             return didDeleteKeychainItem
         #endif
     }
 
-    #if DEBUG
+    #if DEBUG || KASET_FILE_COOKIES
         @discardableResult
         private static func deleteDebugCookieFile() -> Bool {
             guard let fileURL = self.debugCookieFileURL else {
@@ -549,7 +549,7 @@ enum CookieRestorePolicyStorage {
     private static let keychainAccount = "youtube-music-cookies-restore-policy"
 
     static func loadResult() -> CookieRestorePolicyLoadResult {
-        #if DEBUG
+        #if DEBUG || KASET_FILE_COOKIES
             if KeychainCookieStorage.usesDebugFileStorage {
                 guard let url = self.debugFileURL else { return .failure }
                 guard FileManager.default.fileExists(atPath: url.path) else { return .notFound }
@@ -597,7 +597,7 @@ enum CookieRestorePolicyStorage {
     @discardableResult
     static func save(_ allowed: Bool) -> Bool {
         let data = Data([allowed ? 1 : 0])
-        #if DEBUG
+        #if DEBUG || KASET_FILE_COOKIES
             if KeychainCookieStorage.usesDebugFileStorage {
                 guard let url = self.debugFileURL else { return false }
                 do {
@@ -638,7 +638,7 @@ enum CookieRestorePolicyStorage {
         return status == errSecSuccess
     }
 
-    #if DEBUG
+    #if DEBUG || KASET_FILE_COOKIES
         private static var debugFileURL: URL? {
             KeychainCookieStorage.debugCookieFileURL?
                 .appendingPathExtension("restore-policy")
@@ -717,7 +717,7 @@ enum LegacyCookieMigration {
 
         guard !validCookies.isEmpty else {
             self.logger.info("Legacy file contained no valid cookies")
-            #if !DEBUG
+            #if !DEBUG && !KASET_FILE_COOKIES
                 _ = Self.deleteLegacyFileIfPresent()
             #endif
             return false
@@ -735,7 +735,7 @@ enum LegacyCookieMigration {
         }
 
         self.logger.info("✓ Successfully migrated \(validCookies.count) cookies to Keychain")
-        #if !DEBUG
+        #if !DEBUG && !KASET_FILE_COOKIES
             _ = Self.deleteLegacyFileIfPresent()
         #endif
         return true
@@ -758,7 +758,7 @@ enum LegacyCookieMigration {
     }
 }
 
-#if DEBUG
+#if DEBUG || KASET_FILE_COOKIES
 
     // MARK: - DebugCookieFileExporter
 

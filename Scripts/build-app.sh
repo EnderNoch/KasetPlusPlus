@@ -483,11 +483,11 @@ ${APP_LOCALIZATIONS_PLIST}
     <key>SUPublicEDKey</key>
     <string>ev8BOn34ZbVJn2FonYjxi2tAtNDJmgCET3NcklUJl9o=</string>
     <key>SUEnableAutomaticChecks</key>
-    <true/>
+    <false/>
     <key>SUScheduledCheckInterval</key>
     <integer>86400</integer>
     <key>SUAllowsAutomaticUpdates</key>
-    <true/>
+    <false/>
     <key>SUEnableInstallerLauncherService</key>
     <true/>
 

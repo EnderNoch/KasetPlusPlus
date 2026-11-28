@@ -560,10 +560,29 @@ struct MainWindow: View { // swiftlint:disable:this type_body_length
             guard self.navigationSelection == .home, let homeViewModel else { return }
             await homeViewModel.refresh()
         case .video:
-            guard self.youtubeNavigationSelection == .home else { return }
-            await self.youtubeStore.home.refresh()
+            switch self.youtubeNavigationSelection {
+            case .home:
+                await self.youtubeStore.home.refresh()
+            case .subscriptions:
+                await self.youtubeStore.subscriptions.refresh()
+            case .explore:
+                await self.youtubeStore.explore.refresh()
+            case .shorts:
+                await self.youtubeStore.shorts.refresh()
+            case .history:
+                await self.youtubeStore.history.refresh()
+            case .playlists:
+                await self.youtubeStore.playlists.refresh()
+            default:
+                return
+            }
         }
     }
+
+    /// YouTube sidebar tabs that View → Refresh Tab can reload.
+    static let refreshableYouTubeTabs: Set<YouTubeNavigationItem> = [
+        .home, .subscriptions, .explore, .shorts, .history, .playlists,
+    ]
 
     private var mainContent: some View {
         ZStack(alignment: .trailing) {

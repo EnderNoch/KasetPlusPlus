@@ -129,10 +129,13 @@ struct YouTubeWatchView: View {
                         }
 
                         // Distraction-free mode hides the comments and the
-                        // related rail, leaving just the video and its metadata.
+                        // related rail, leaving just the video and its metadata,
+                        // unless the comments are opted back in.
                         // Live streams show live chat instead of comments (like
                         // YouTube), so the comments section is hidden for them.
-                        if !self.settings.distractionFreeEnabled, !self.viewModel.hasLiveChat {
+                        if !self.settings.distractionFreeEnabled || self.settings.distractionFreeShowsComments,
+                           !self.viewModel.hasLiveChat
+                        {
                             Divider()
 
                             self.commentsSection

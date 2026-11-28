@@ -162,6 +162,7 @@
 "Dislike comment" = "Nie podoba mi się ten komentarz";
 "Disliked" = "Nie upodobano";
 "Dismiss" = "Odrzuć";
+"Distraction-Free Watch Page" = "Strona filmu bez rozpraszaczy";
 "Done" = "Gotowe";
 "Double-tap to retry" = "Kliknij dwukrotnie, aby spróbować ponownie";
 "Double-tap to retry loading accounts" = "Kliknij dwukrotnie, aby ponownie spróbować wczytać konta";
@@ -210,6 +211,7 @@
 "Find songs, albums, artists, and playlists" = "Znajdź utwory, albumy, artystów i playlisty";
 "Find videos, channels, and playlists." = "Znajdź filmy, kanały i playlisty.";
 "Flat" = "Płaski";
+"Focus" = "Skupienie";
 "Follow artists on YouTube Music to see them here." = "Obserwuj swoich ulubionych artystów w YouTube Music, aby zobaczyć ich tutaj.";
 "For you" = "Dla Ciebie";
 "Force macOS 15 fallback views and materials while running on macOS 26+ for compatibility debugging" = "Wymusza użycie awaryjnych widoków i materiałów z systemu macOS 15 podczas używania macOS 26+ do celów debugowania kompatybilności";
@@ -231,6 +233,7 @@
 "Hide Lyrics" = "Ukryj tekst";
 "Hide lyrics explanation" = "Ukryj wyjaśnienie tekstu";
 "Hide replies" = "Ukryj odpowiedzi";
+"Hide the comments and the related-videos rail on the watch page" = "Ukryj komentarze i kolumnę z powiązanymi filmami pod filmem";
 "Highlights" = "Najważniejsze";
 "Hip-Hop" = "Hip-Hop";
 "History" = "Historia";
@@ -268,6 +271,7 @@
 "Keep a playing video in a floating window when you leave the page. When off, the video stops instead." = "Odtwarza film w miniodtwarzaczu po opuszczeniu strony filmu. Gdy opcja jest wyłączona, film automatycznie się zatrzyma.";
 "Keep listening even when the window is closed" = "Kontynuuj słuchanie nawet po zamknięciu okna";
 "Keep suggestions queued ahead" = "Utrzymuj sugestie w kolejce przed";
+"Keep the comments on the watch page and hide only the related-videos rail" = "Zostaw komentarze pod filmem i ukryj tylko kolumnę z powiązanymi filmami";
 "Keep the mini player visible above other windows" = "Utrzymuj miniodtwarzacz widoczny nad innymi oknami";
 "LIVE" = "NA ŻYWO";
 "Language" = "Język";
@@ -279,6 +283,7 @@
 "Latin" = "łaciński";
 "Learn more" = "Dowiedz się więcej";
 "Learning" = "Nauka";
+"Leaves just the video and its metadata — comments and the related rail are hidden." = "Zostaje tylko film i jego opis — komentarze i powiązane filmy są ukryte.";
 "Library" = "Biblioteka";
 "Like" = "Lubię to";
 "Like comment" = "Polub komentarz";
@@ -455,6 +460,7 @@
 "Refine Playlist" = "Dopracuj playlistę";
 "Refresh" = "Odśwież";
 "Refresh AI Status" = "Odśwież stan SI";
+"Refresh Tab" = "Odśwież kartę";
 "Related" = "Powiązane";
 "Release Notes" = "Informacje o wydaniu";
 "Remember Shuffle & Repeat" = "Zapamiętuj losowanie i powtarzanie";
@@ -517,6 +523,7 @@
 "Shorts" = "Shorts";
 "Shorts from your feed appear here." = "Tutaj pojawią się Shorts Twojego kanału.";
 "Show All" = "Pokaż wszystko";
+"Show Comments in Distraction-Free Mode" = "Pokazuj komentarze w trybie bez rozpraszaczy";
 "Show Controls on the Video" = "Pokaż sterowanie wideo";
 "Show DeArrow title" = "Pokaż tytuł strzałki";
 "Show Large Artwork" = "Pokaż dużą okładkę";

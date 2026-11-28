@@ -532,7 +532,8 @@ struct KasetApp: App {
             // Navigation commands - replace default sidebar toggle
             // Each routes to the active source's equivalent destination.
             CommandGroup(replacing: .sidebar) {
-                Button(String(localized: "Refresh")) {
+                // Refresh the current tab - ⌘⇧R (Home, Subscriptions, …)
+                Button(String(localized: "Refresh Tab")) {
                     self.homeRefreshRequestID += 1
                 }
                 .keyboardShortcut("r", modifiers: [.command, .shift])
@@ -794,7 +795,7 @@ struct KasetApp: App {
         case .music:
             self.navigationSelection == .home
         case .video:
-            self.youtubeNavigationSelection == .home
+            self.youtubeNavigationSelection.map(MainWindow.refreshableYouTubeTabs.contains) ?? false
         }
     }
 

@@ -52,6 +52,9 @@ struct YouTubeSettingsView: View {
             Section {
                 Toggle("Distraction-Free Watch Page", isOn: self.$settings.distractionFreeEnabled)
                     .help("Hide the comments and the related-videos rail on the watch page")
+                Toggle("Show Comments in Distraction-Free Mode", isOn: self.$settings.distractionFreeShowsComments)
+                    .help("Keep the comments on the watch page and hide only the related-videos rail")
+                    .disabled(!self.settings.distractionFreeEnabled)
             } header: {
                 Text("Focus")
             } footer: {

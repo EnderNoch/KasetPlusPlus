@@ -64,6 +64,9 @@ let package = Package(
             swiftSettings: [
                 .swiftLanguageMode(.v6),
                 .enableExperimentalFeature("StrictConcurrency"),
+                // Local ad-hoc builds: keep auth cookies in a sandboxed file,
+                // because Keychain calls hang without a Developer ID signature.
+                .define("KASET_FILE_COOKIES"),
             ]
         ),
         // API Explorer CLI tool

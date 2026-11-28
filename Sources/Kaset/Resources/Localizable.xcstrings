@@ -28524,6 +28524,17 @@
         }
       }
     },
+    "Distraction-Free Watch Page" : {
+      "comment" : "YouTube settings toggle.",
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Strona filmu bez rozpraszaczy"
+          }
+        }
+      }
+    },
     "Done" : {
       "comment" : "Reusable label shown in the Extensions Settings screen, the queue panel, the Whats New screen.",
       "localizations" : {
@@ -37249,6 +37260,17 @@
         }
       }
     },
+    "Focus" : {
+      "comment" : "YouTube settings section header.",
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skupienie"
+          }
+        }
+      }
+    },
     "Follow artists on YouTube Music to see them here." : {
       "comment" : "Your Library page (playlists, liked songs, subscribed podcasts — including empty states).",
       "localizations" : {
@@ -41130,6 +41152,17 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "Hide replies"
+          }
+        }
+      }
+    },
+    "Hide the comments and the related-videos rail on the watch page" : {
+      "comment" : "YouTube settings toggle help.",
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ukryj komentarze i kolumnę z powiązanymi filmami pod filmem"
           }
         }
       }
@@ -47427,6 +47460,17 @@
         }
       }
     },
+    "Keep the comments on the watch page and hide only the related-videos rail" : {
+      "comment" : "YouTube settings toggle help.",
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zostaw komentarze pod filmem i ukryj tylko kolumnę z powiązanymi filmami"
+          }
+        }
+      }
+    },
     "Keep the mini player visible above other windows" : {
       "comment" : "Settings window → Music tab (YouTube Music playback and library options).",
       "localizations" : {
@@ -47608,6 +47652,17 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "Keep the mini player visible above other windows"
+          }
+        }
+      }
+    },
+    "Leaves just the video and its metadata — comments and the related rail are hidden." : {
+      "comment" : "YouTube settings section footer.",
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zostaje tylko film i jego opis — komentarze i powiązane filmy są ukryte."
           }
         }
       }
@@ -76686,6 +76741,17 @@
 
       }
     },
+    "Refresh Tab" : {
+      "comment" : "View menu: reloads the current sidebar tab (Home, Subscriptions, …).",
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odśwież kartę"
+          }
+        }
+      }
+    },
     "Return to video" : {
       "comment" : "Tooltip / accessibility label on the player-bar thumbnail that returns to the video kept playing docked. Needs translation.",
       "localizations" : {
@@ -92435,6 +92501,17 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "Show All"
+          }
+        }
+      }
+    },
+    "Show Comments in Distraction-Free Mode" : {
+      "comment" : "YouTube settings toggle.",
+      "localizations" : {
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pokazuj komentarze w trybie bez rozpraszaczy"
           }
         }
       }
